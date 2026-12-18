@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>gwn's stuff</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style type="text/css">body {
+    max-width: 600px;
+    margin: auto;
+    font-family: sans-serif;
+    padding: 2em;
+    font-size: 1em;
+    line-height: 1.8em;
+}
+a:link,
+a:visited {
+    color: green;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+a.back {
+    float: right;
+    font-size: 0.8em;
+    padding: 0 0.4em;
+    font-family: monospace;
+}
+nav {
+    padding: 1em;
+    background-color: #eee;
+    margin: 1.5em 0 2em;
+}
+nav ol {
+    margin: 0;
+    padding-left: 1.5em;
+}
+nav ol > li {
+    padding: 0.15em 0;
+}
+h3 {
+    font-size: 1.6em;
+    margin-top: 2.2em;
+    margin-bottom: 0.2em;
+}
+.meta {
+    margin: 0 0 1em;
+    font-family: monospace;
+    font-size: 0.85em;
+    color: #555;
+    line-height: 1.5em;
+}
+code {
+    font-family: monospace;
+    background-color: #eee;
+    padding: 0.1em 0.3em;
+}
+</style>
+</head>
+<body>
+<a class="back" href="mortals.html">^home</a>
+<h1>gwn's stuff</h1>
+
+<p>What I&#39;ve been building lately.</p>
+
+<p>I stopped writing most code by hand around 2025, which didn&#39;t make
+software engineering any simpler&#8212;it just moved the bottleneck from
+typing code to keeping control of what&#39;s happening, what&#39;s true, and
+who decides what.</p>
+
+<p>Different problems, same obsession: plain data you actually own, few
+moving parts, deterministic code where rules belong, and AI kept
+strictly to the parts that call for judgment instead of turning
+everything into black-box chatbot slop.</p>
+
+<nav>
+<ol>
+<li><a href="#auftrag">Auftrag</a> &#8212; mission command for people and coding agents</li>
+<li><a href="#libretto">Libretto</a> &#8212; one scene protocol for UIs, APIs, and models</li>
+<li><a href="#vili">Vili</a> &#8212; open-source framework for human + AI character apps</li>
+<li><a href="#the-cabinet">The Cabinet</a> &#8212; private multi-voice counsel for hard issues</li>
+<li><a href="#the-war-room">The War Room</a> &#8212; real-time strategy commanded at any altitude</li>
+</ol>
+</nav>
+
+<main>
+
+<h3 id="auftrag">Auftrag</h3>
+<p class="meta">
+<a href="https://auftrag-issue-tracker.github.io/auftrag/">auftrag-issue-tracker.github.io/auftrag</a><br/>
+Status: Early Access (desktop app + free standalone <code>auft</code> CLI)
+</p>
+<p>Everyone is selling an agent army; nobody built a proper briefing
+room. Running ten parallel coding agents without project discipline
+doesn&#39;t give you a team&#8212;it gives you ten pull request diffs to do
+forensic archaeology on the next morning.</p>
+<p>Auftrag (from <em>Auftragstaktik</em>: set intent and standing rules,
+delegate execution, keep command of the decisions) is a desktop issue
+tracker and Markdown reader that runs on plain <code>.md</code> files in
+a local folder. No SaaS dispatch queue in the middle, nothing to export
+if you leave, and optional sync over Git or GitHub Issues. You wire
+blockers visually in <em>Lanes</em>, let <em>Rank</em> order what
+unblocks the most work first, and let humans and agents
+(<code>auft</code>) work off the same readable pages and ping the same
+<em>Inbox</em> when a real call needs you.</p>
+
+<h3 id="libretto">Libretto</h3>
+<p class="meta">
+<a href="https://libretto-protocol.github.io/libretto/">libretto-protocol.github.io/libretto</a><br/>
+Status: Working draft (v0) + TypeScript reference SDK (Apache-2.0)
+</p>
+<p>Today every app gets described at least three separate times: once as
+a UI for humans, once as an HTTP API for programs, and now once again as
+MCP tools for models. Different authors, different vocabularies,
+guaranteed drift.</p>
+<p>Libretto (<em>the words of an opera, apart from any staging</em>)
+describes an app one <em>scene</em> at a time as a single JSON tree of
+state, available actions, and plain-English reasons why disabled actions
+can&#39;t run right now. From that one description you get a web UI,
+zero-JS HTML forms, a terminal TUI/CLI, a REST/OpenAPI surface, and an
+MCP / WebMCP server&#8212;with zero drift between what a person sees and
+what a model can do. Extracted out of Vili&#39;s engine.</p>
+
+<h3 id="vili">Vili</h3>
+<p class="meta">
+<a href="https://vili-framework.github.io/vili/">vili-framework.github.io/vili</a><br/>
+Status: Pre-release (v0.1.0 specified in 676 atomic rules; active build, Apache-2.0)
+</p>
+<p>Most &#8220;AI apps&#8221; are still a single chat box bolted onto a
+CRUD backend. Vili is an open-source framework for building apps where
+one or more people and distinct AI characters talk, decide, and work
+together over structured documents&#8212;by text or voice, alone or in
+shared end-to-end encrypted rooms, with no backend to write.</p>
+<p>You define your structured data, characters, conversation flows,
+approval gates, and scenes once. Because its scenes speak
+<a href="#libretto">Libretto</a>, every Vili app runs out of the box in
+a browser, in a terminal, or inside an external agent over MCP. Users
+bring their own model and voice keys locally, or sign in to optional
+hosted rooms when Vili Cloud launches.</p>
+
+<h3 id="the-cabinet">The Cabinet</h3>
+<p class="meta">
+<a href="https://gwn.github.io/the-cabinet/">gwn.github.io/the-cabinet</a><br/>
+Status: Alpha / Coming soon (built on <a href="#vili">Vili</a>)
+</p>
+<p>Ask a single frontier model a hard life or career question and you
+either get sycophantic validation or a sterile &#8220;on the one hand /
+on the other hand&#8221; list that leaves you right where you
+started.</p>
+<p>The Cabinet is built for long-running, real-life issues&#8212;a
+career fork, a co-founder rift, a habit you keep dodging.
+<em>Keeper</em> maintains a living Markdown brief and dated action plan
+kept on your device: nothing changes without your explicit yes, and
+every accepted change is an undoable revision. Where another lens helps,
+Keeper convenes blind panels from 43 opinionated consultants across
+multiple models so genuine disagreements surface by kind instead of
+getting averaged away&#8212;and checks back when deadlines come due to
+compare what happened against what you expected.</p>
+
+<h3 id="the-war-room">The War Room</h3>
+<p class="meta">
+<a href="https://gwn.github.io/the-marshal/">gwn.github.io/the-marshal</a><br/>
+Status: Alpha / Coming soon (built on <a href="#vili">Vili</a>)
+</p>
+<p>A real-time strategy game built because I wanted an RTS where
+judgment beats click speed&#8212;and because <a href="#vili">Vili</a>
+needed a brutal stress-test combining deterministic real-time
+simulation, voice, head-to-head multiplayer rooms, and seated AI
+characters.</p>
+<p>You command across regions, bridges, and fog of war at whatever
+altitude you want: classic mouse &amp; keys, push-to-talk spoken orders
+parsed locally in the browser at zero AI cost, <code>.wrp</code>
+standing-doctrine playbooks, AI officers with real temperaments who only
+wake when a situation needs judgment, or dropping straight onto the
+field in first person on a Doom engine (UZDoom). Deterministic code runs
+the war tick by tick; models only write character and judgment.</p>
+
+</main>
+</body>
+</html>
